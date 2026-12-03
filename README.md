@@ -9,9 +9,23 @@ CellRL is a reinforcement learning framework to post-train open-weight LLMs for 
 
 ![CellRL overview](docs/fig1a.png)
 
-**[Installation](#installation)** · **[Using the package](#using-the-package)** · **[Example scripts](docs/example_scripts.md)** · **[Marker reference](#marker-reference)** · **[Paper environment](#paper-environment)**
+**[Installation](#installation)** · **[Using the package](#using-the-package)** · **[Example scripts](docs/example_scripts.md)** · **[Marker reference](#marker-reference)** · **[Reproducibility](#reproducibility)**
 
 ## Installation
+
+### Containers
+
+The CellRL container has the package (without the example scripts or marker reference) installed with recommended software dependency versions. 
+
+```bash
+# Docker
+docker pull ghcr.io/sarahasbury/cellrl:v0.1.0
+
+# Apptainer / Singularity
+apptainer pull oras://ghcr.io/sarahasbury/cellrl-sif:v0.1.0
+```
+
+### pip
 
 To install only the package (without the example scripts or marker reference):
 
@@ -29,11 +43,10 @@ pip install .
 
 ### Optional dependencies
 
-
-| Extra       | Installs                                               | Needed for                                          |
-| ----------- | ------------------------------------------------------ | --------------------------------------------------- |
-| `cellxgene` | `cellxgene-census`                                     | `examples/preprocess_cellxgene_data.py`             |
-| `train`     | `torch`, `transformers`, `trl`, `peft`, `bitsandbytes` | GRPO training (package or`examples/cellrl_grpo.py`) |
+| Extra       | Installs                                               | Needed for                                           |
+| ----------- | ------------------------------------------------------ | ---------------------------------------------------- |
+| `cellxgene` | `cellxgene-census`                                     | `examples/preprocess_cellxgene_data.py`              |
+| `train`     | `torch`, `transformers`, `trl`, `peft`, `bitsandbytes` | GRPO training (package or `examples/cellrl_grpo.py`) |
 
 From the cloned repository:
 
@@ -42,8 +55,7 @@ pip install ".[cellxgene]"
 pip install ".[cellxgene,train]"
 ```
 
-GRPO training with the default Qwen3-4B config also needs `vllm` and `flash-attn`, which must be installed separately as they depend on your CUDA version.
-
+For GPU training, see [GPU training packages](#gpu-training-packages).
 
 ## Using the package
 
@@ -231,7 +243,10 @@ These record where each marker came from. The reward does not use them.
 
 ## Reproducibility
 
-
 The Singularity containers used in the paper are archived on Zenodo: 10.5281/zenodo.24771925
 
-ForTo ensure key package versions are in your environment during regular sessions, use 1) `constraints.txt` to pin key package versions (`pip install . -c constraints.txt`) or 2) the CellRL container.
+To ensure key package versions are in your environment during regular sessions, use 1) `constraints.txt` to pin key package versions (`pip install . -c constraints.txt`) or 2) the [CellRL container](#containers).
+
+### GPU training packages
+
+GPU packages depend on your hardware, CUDA version and drivers, so they should be independently setup by the user. The `train` extra installs the default PyPI builds of `torch`, `transformers`, `trl`, `peft` and `bitsandbytes`, but it may not match your CUDA version. GRPO training with the default Qwen3-4B config also needs `vllm` and `flash-attn`, which are not included. The supported package containers are CPU only and do not include any training packages. See the paper containers on Zenodo (above) for GPU supported containers, with the aforementioned caveats.
