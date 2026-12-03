@@ -5,7 +5,7 @@
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![container](https://img.shields.io/badge/container-ghcr.io-blue?logo=docker)](https://github.com/SarahAsbury/cellrl-containers)
 
-CellRL is a RLVR framework to post-train open-weight large language models (LLMs) for cell type annotation, without requiring ground-truth labels. It uses reinforcement learning with verifiable rewards (RLVR) based on biologically-grounded rewards, utilizing marker gene databases and the Cell Ontology. You can train a model directly on the unlabelled dataset you want to annotate, on a single GPU, and keep your data on your own hardware.
+CellRL is a reinforcement learning framework to post-train open-weight LLMs for cell type annotation, without requiring ground-truth labels. It uses reinforcement learning with verifiable rewards (RLVR) based on biologically-grounded rewards that utilize marker gene databases and the Cell Ontology. You can train a model directly on the unlabelled dataset you want to annotate, on a single GPU, and keep your data on your own hardware.
 
 ![CellRL overview](docs/fig1a.png)
 
