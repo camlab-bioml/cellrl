@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cellrl"
+version = "0.1.0"
+description = "Prompt generation and marker-based rewards for GRPO training of LLMs on scRNA-seq cell type annotation"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "anndata",
+    "datasets",
+    "igraph",
+    "leidenalg",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "pronto",
+    "scanpy>=1.10",
+]
+
+[project.optional-dependencies]
+cellxgene = ["cellxgene-census"]
+train = ["torch", "transformers", "trl>=0.29", "peft", "bitsandbytes"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

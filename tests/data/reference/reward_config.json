@@ -1,0 +1,15 @@
+{
+    "format_reward": {
+        "weight": 1.0,
+        "regex_keys": ["cell", "reasoning"]
+    },
+    "marker_overlap": {
+        "weight": 4.5,
+        "beta": 2.0
+    },
+    "lineage_overlap": {
+        "weight": 4.5,
+        "beta": 2.0,
+        "alpha": 2.0
+    }
+}

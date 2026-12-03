@@ -1,0 +1,46 @@
+obs_col,obs_id,completion,format_reward,marker_overlap,lineage_overlap,total
+leiden_r1.0_s0,0,"Reasoning: test.
+Cell type: neutrophil",1,0.95436043636105894,0,5.2946219636247651
+leiden_r1.0_s0,0,"Reasoning: test.
+Cell type: CD8-positive, alpha-beta T cell",1,0.21238891713158023,0.0082001244619108061,1.9926506871707097
+leiden_r1.0_s0,0,neutrophil,0,0.95436043636105894,0,4.2946219636247651
+leiden_r1.0_s0,1,"Reasoning: test.
+Cell type: neutrophil",1,1,1,10
+leiden_r1.0_s0,1,"Reasoning: test.
+Cell type: CD8-positive, alpha-beta T cell",1,0.010691010169550685,0.00099194372186283894,1.0525732925113609
+leiden_r1.0_s0,1,neutrophil,0,1,1,9
+leiden_r1.0_s0,2,"Reasoning: test.
+Cell type: neutrophil",1,0.020907121945169919,0.0005085775647567344,1.0963706477946698
+leiden_r1.0_s0,2,"Reasoning: test.
+Cell type: CD8-positive, alpha-beta T cell",1,1,1,10
+leiden_r1.0_s0,2,neutrophil,0,0.020907121945169919,0.0005085775647567344,0.096370647794669931
+leiden_r1.0_s0,3,"Reasoning: test.
+Cell type: neutrophil",1,0.039708915460581209,0.0066246754803364937,1.2085011592341297
+leiden_r1.0_s0,3,"Reasoning: test.
+Cell type: CD8-positive, alpha-beta T cell",1,0.057260177732589498,0.016759320203267983,1.3330877407113586
+leiden_r1.0_s0,3,neutrophil,0,0.039708915460581209,0.0066246754803364937,0.20850115923412965
+leiden_r1.0_s0,4,"Reasoning: test.
+Cell type: neutrophil",1,0.38853939518313824,0.38853939518313824,4.4968545566482447
+leiden_r1.0_s0,4,"Reasoning: test.
+Cell type: CD8-positive, alpha-beta T cell",1,0.00021818388101123797,8.1704361611753112e-07,1.0009855041608231
+leiden_r1.0_s0,4,neutrophil,0,0.38853939518313824,0.38853939518313824,3.4968545566482443
+leiden_r1.0_s0,5,"Reasoning: test.
+Cell type: neutrophil",1,0.50180783636903159,0.50180783636903159,5.516270527321284
+leiden_r1.0_s0,5,"Reasoning: test.
+Cell type: CD8-positive, alpha-beta T cell",1,0,0,1
+leiden_r1.0_s0,5,neutrophil,0,0.50180783636903159,0.50180783636903159,4.516270527321284
+leiden_r1.0_s0,6,"Reasoning: test.
+Cell type: neutrophil",1,0,0,1
+leiden_r1.0_s0,6,"Reasoning: test.
+Cell type: CD8-positive, alpha-beta T cell",1,0.19375601369322046,0.033209670419996881,2.0213455785094783
+leiden_r1.0_s0,6,neutrophil,0,0,0,0
+leiden_r1.0_s0,7,"Reasoning: test.
+Cell type: neutrophil",1,0.32060638183216722,0.27362798460034465,3.6740546489463033
+leiden_r1.0_s0,7,"Reasoning: test.
+Cell type: CD8-positive, alpha-beta T cell",1,0.0086597182373360539,0.00032477719399842962,1.0404302294410053
+leiden_r1.0_s0,7,neutrophil,0,0.32060638183216722,0.27362798460034465,2.6740546489463037
+rw_0,rw_group,"Reasoning: test.
+Cell type: neutrophil",1,0,0,1
+rw_0,rw_group,"Reasoning: test.
+Cell type: CD8-positive, alpha-beta T cell",1,0,0,1
+rw_0,rw_group,neutrophil,0,0,0,0

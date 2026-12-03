@@ -1,0 +1,12 @@
+{
+    "model_name": "Qwen/Qwen3-4B-Instruct-2507",
+    "model_init_kwargs": {
+        "attn_implementation": "flash_attention_2",
+        "dtype": "bfloat16"
+    },
+    "generation_kwargs": null,
+    "lora_target_modules": [
+        "q_proj", "k_proj", "v_proj", "o_proj",
+        "gate_proj", "up_proj", "down_proj"
+    ]
+}

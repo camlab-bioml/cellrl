@@ -1,0 +1,40 @@
+name: Tests
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  # full test suite with the pinned versions the reference prompts and rewards were made with
+  tests:
+    runs-on: ubuntu-latest
+    container: ghcr.io/sarahasbury/cellrl-deps:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install cellrl
+        run: pip install --no-deps .
+
+      - name: Run tests
+        run: python -m pytest tests -p no:cacheprovider
+
+  # pip install with constraints.txt on each supported Python
+  install:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install cellrl
+        run: pip install ".[cellxgene,test]" -c constraints.txt
+
+      - name: Run tests
+        run: python -m pytest tests -p no:cacheprovider

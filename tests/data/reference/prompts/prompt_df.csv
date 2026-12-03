@@ -1,0 +1,127 @@
+prompt,obs_id,obs_col,n_genes
+"Given the following 10 marker genes upregulated in a group of cells from a single-cell transcriptomics experiment in human blood tissue, identify the most likely cell type.
+
+Genes: VCAN, CST3, LYZ, PSAP, S100A10, ANXA2, CTSS, FCN1, NPC2, LGALS1
+
+
+Rules:
+- Do not include alternatives
+- Be concise. You must keep your reasoning below 5 sentences.
+- When possible, select the most specific applicable Cell Ontology term.
+- Return only cell types found in the Cell Ontology (CL) database
+
+Respond in exactly this format:
+Reasoning: <your reasoning>
+Cell type: <cell ontology name>",0,leiden_r1.0_s0,10
+"Given the following 10 marker genes upregulated in a group of cells from a single-cell transcriptomics experiment in human blood tissue, identify the most likely cell type.
+
+Genes: IFITM2, S100A11, BASP1, GCA, S100A12, S100P, FCGR3B, BCL6, LITAF, FPR1
+
+
+Rules:
+- Do not include alternatives
+- Be concise. You must keep your reasoning below 5 sentences.
+- When possible, select the most specific applicable Cell Ontology term.
+- Return only cell types found in the Cell Ontology (CL) database
+
+Respond in exactly this format:
+Reasoning: <your reasoning>
+Cell type: <cell ontology name>",1,leiden_r1.0_s0,10
+"Given the following 10 marker genes upregulated in a group of cells from a single-cell transcriptomics experiment in human blood tissue, identify the most likely cell type.
+
+Genes: SKAP1, CD247, ARL4C, PRKCH, TLE5, ETS1, CD69, FYN, RPS3, STAT4
+
+
+Rules:
+- Do not include alternatives
+- Be concise. You must keep your reasoning below 5 sentences.
+- When possible, select the most specific applicable Cell Ontology term.
+- Return only cell types found in the Cell Ontology (CL) database
+
+Respond in exactly this format:
+Reasoning: <your reasoning>
+Cell type: <cell ontology name>",2,leiden_r1.0_s0,10
+"Given the following 10 marker genes upregulated in a group of cells from a single-cell transcriptomics experiment in human blood tissue, identify the most likely cell type.
+
+Genes: HBA1, HBA2, HBB, ALAS2, GYPC, SLC25A39, SNCA, UBB, GLRX5, FAM210B
+
+
+Rules:
+- Do not include alternatives
+- Be concise. You must keep your reasoning below 5 sentences.
+- When possible, select the most specific applicable Cell Ontology term.
+- Return only cell types found in the Cell Ontology (CL) database
+
+Respond in exactly this format:
+Reasoning: <your reasoning>
+Cell type: <cell ontology name>",3,leiden_r1.0_s0,10
+"Given the following 10 marker genes upregulated in a group of cells from a single-cell transcriptomics experiment in human blood tissue, identify the most likely cell type.
+
+Genes: NIBAN1, RIPOR2, USP32, PHF21A, PICALM, SORL1, MGAM, MAPK14, CREB5, XPO6
+
+
+Rules:
+- Do not include alternatives
+- Be concise. You must keep your reasoning below 5 sentences.
+- When possible, select the most specific applicable Cell Ontology term.
+- Return only cell types found in the Cell Ontology (CL) database
+
+Respond in exactly this format:
+Reasoning: <your reasoning>
+Cell type: <cell ontology name>",4,leiden_r1.0_s0,10
+"Given the following 10 marker genes upregulated in a group of cells from a single-cell transcriptomics experiment in human blood tissue, identify the most likely cell type.
+
+Genes: NAMPT, SRGN, DUSP1, FOXO3, CPD, TREM1, AQP9, MCL1, LCP1, PLEK
+
+
+Rules:
+- Do not include alternatives
+- Be concise. You must keep your reasoning below 5 sentences.
+- When possible, select the most specific applicable Cell Ontology term.
+- Return only cell types found in the Cell Ontology (CL) database
+
+Respond in exactly this format:
+Reasoning: <your reasoning>
+Cell type: <cell ontology name>",5,leiden_r1.0_s0,10
+"Given the following 10 marker genes upregulated in a group of cells from a single-cell transcriptomics experiment in human blood tissue, identify the most likely cell type.
+
+Genes: BACH2, CD74, CD79A, BANK1, HLA-DQB1, ADAM28, RALGPS2, HLA-DQA1, HLA-DPB1, EZR
+
+
+Rules:
+- Do not include alternatives
+- Be concise. You must keep your reasoning below 5 sentences.
+- When possible, select the most specific applicable Cell Ontology term.
+- Return only cell types found in the Cell Ontology (CL) database
+
+Respond in exactly this format:
+Reasoning: <your reasoning>
+Cell type: <cell ontology name>",6,leiden_r1.0_s0,10
+"Given the following 10 marker genes upregulated in a group of cells from a single-cell transcriptomics experiment in human blood tissue, identify the most likely cell type.
+
+Genes: LTF, CD24, UGCG, ATP8B4, PADI4, MMP8, RFLNB, RETN, EMB, ANXA3
+
+
+Rules:
+- Do not include alternatives
+- Be concise. You must keep your reasoning below 5 sentences.
+- When possible, select the most specific applicable Cell Ontology term.
+- Return only cell types found in the Cell Ontology (CL) database
+
+Respond in exactly this format:
+Reasoning: <your reasoning>
+Cell type: <cell ontology name>",7,leiden_r1.0_s0,10
+"Given the following 10 marker genes upregulated in a group of cells from a single-cell transcriptomics experiment in human blood tissue, identify the most likely cell type.
+
+Genes: RPS18, RPL18A, RPL11, RPL19, RPS16, RPL8, RPL13, RPL21, RPL18, RPS6
+
+
+Rules:
+- Do not include alternatives
+- Be concise. You must keep your reasoning below 5 sentences.
+- When possible, select the most specific applicable Cell Ontology term.
+- Return only cell types found in the Cell Ontology (CL) database
+
+Respond in exactly this format:
+Reasoning: <your reasoning>
+Cell type: <cell ontology name>",rw_group,rw_0,10
