@@ -1,0 +1,6 @@
+{
+    "model_name": "trl-internal-testing/tiny-Qwen2ForCausalLM-2.5",
+    "model_init_kwargs": {},
+    "generation_kwargs": null,
+    "lora_target_modules": ["q_proj", "v_proj"]
+}

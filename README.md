@@ -3,26 +3,31 @@
 [![tests](https://img.shields.io/github/actions/workflow/status/camlab-bioml/cellrl/tests.yml?branch=main&label=tests)](https://github.com/camlab-bioml/cellrl/actions/workflows/tests.yml)
 [![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)](pyproject.toml)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![container](https://img.shields.io/badge/container-ghcr.io-blue?logo=docker)](https://github.com/SarahAsbury/cellrl-containers)
+[![container](https://img.shields.io/badge/container-ghcr.io-blue?logo=docker)](https://github.com/camlab-bioml/cellrl-containers)
+[![colab](https://img.shields.io/badge/demo-Colab-F9AB00?logo=googlecolab)](https://colab.research.google.com/github/camlab-bioml/cellrl/blob/main/notebooks/quickstart.ipynb)
 
 CellRL is a reinforcement learning framework to post-train open-weight LLMs for cell type annotation, without requiring ground-truth labels. It uses reinforcement learning with verifiable rewards (RLVR) based on biologically-grounded rewards that utilize marker gene databases and the Cell Ontology. You can train a model directly on the unlabelled dataset you want to annotate, on a single GPU, and keep your data on your own hardware.
 
 ![CellRL overview](docs/fig1a.png)
 
-**[Installation](#installation)** · **[Using the package](#using-the-package)** · **[Example scripts](docs/example_scripts.md)** · **[Marker reference](#marker-reference)** · **[Reproducibility](#reproducibility)**
+**[Try CellRL in Colab](#try-cellrl-in-colab)** · **[Installation](#installation)** · **[Using the package](#using-the-package)** · **[Example scripts](docs/example_scripts.md)** · **[Marker reference](#marker-reference)** · **[Reproducibility](#reproducibility)**
+
+## Try CellRL in Colab
+
+Code demo is available at [notebooks/quickstart.ipynb](notebooks/quickstart.ipynb) ([open in Colab](https://colab.research.google.com/github/camlab-bioml/cellrl/blob/main/notebooks/quickstart.ipynb)).
 
 ## Installation
 
 ### Containers
 
-The CellRL container has the package (without the example scripts or marker reference) installed with recommended software dependency versions. 
+The CellRL container has the package (without the example scripts or marker reference) installed with recommended software dependency versions.
 
 ```bash
 # Docker
-docker pull ghcr.io/sarahasbury/cellrl:v0.1.0
+docker pull ghcr.io/camlab-bioml/cellrl:v0.1.0
 
 # Apptainer / Singularity
-apptainer pull oras://ghcr.io/sarahasbury/cellrl-sif:v0.1.0
+apptainer pull oras://ghcr.io/camlab-bioml/cellrl-sif:v0.1.0
 ```
 
 ### pip
@@ -43,10 +48,11 @@ pip install .
 
 ### Optional dependencies
 
-| Extra       | Installs                                               | Needed for                                           |
-| ----------- | ------------------------------------------------------ | ---------------------------------------------------- |
-| `cellxgene` | `cellxgene-census`                                     | `examples/preprocess_cellxgene_data.py`              |
-| `train`     | `torch`, `transformers`, `trl`, `peft`, `bitsandbytes` | GRPO training (package or `examples/cellrl_grpo.py`) |
+
+| Extra       | Installs                                               | Needed for                                          |
+| ----------- | ------------------------------------------------------ | --------------------------------------------------- |
+| `cellxgene` | `cellxgene-census`                                     | `scripts/preprocess_cellxgene_data.py`              |
+| `train`     | `torch`, `transformers`, `trl`, `peft`, `bitsandbytes` | GRPO training (package or `scripts/cellrl_grpo.py`) |
 
 From the cloned repository:
 
@@ -142,7 +148,7 @@ from trl import GRPOConfig, GRPOTrainer
 
 train_data = CellRLTrainData(
     prompt_dir="data/my_data/prompts",
-    marker_fn="examples/resources/cellrl_harmonized_markers_v1.csv",
+    marker_fn="resources/cellrl_harmonized_markers_v1.csv",
     cl_fn="cl.owl",
 )
 
@@ -187,11 +193,11 @@ extract_cell_type("Reasoning: VCAN, LYZ and FCN1 mark monocytes.\nCell type: cla
 
 ## Using the example scripts
 
-The scripts in `examples/` wrap the package with the settings used in the paper: see [Using the example scripts](docs/example_scripts.md).
+The scripts in `scripts/` wrap the package with the settings used in the paper: see [Using the example scripts](docs/example_scripts.md).
 
 ## Marker reference
 
-The marker and lineage rewards score a predicted cell type by how highly its marker genes rank in the cluster's pseudobulk. Markers come from `examples/resources/cellrl_harmonized_markers_v1.csv` covering human Cell Ontology cell types from CellMarker 2.0, CellTypist and the HuBMAP ASCT+B tables.
+The marker and lineage rewards score a predicted cell type by how highly its marker genes rank in the cluster's pseudobulk. Markers come from `resources/cellrl_harmonized_markers_v1.csv` covering human Cell Ontology cell types from CellMarker 2.0, CellTypist and the HuBMAP ASCT+B tables.
 
 The reward only uses two columns:
 

@@ -19,7 +19,7 @@ REF_DIR = os.path.join(DATA_DIR, "reference")
 def train_data():
     return CellRLTrainData(
         prompt_dir=os.path.join(REF_DIR, "prompts"),
-        marker_fn=os.path.join(REPO_DIR, "examples", "resources", "cellrl_harmonized_markers_v1.csv"),
+        marker_fn=os.path.join(REPO_DIR, "resources", "cellrl_harmonized_markers_v1.csv"),
         cl_fn=os.path.join(DATA_DIR, "cl.owl.gz"),
     )
 

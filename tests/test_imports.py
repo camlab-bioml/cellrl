@@ -11,11 +11,11 @@ EXAMPLES = ["preprocess_cellxgene_data.py", "create_training_prompts.py", "cellr
 def test_import_package():
     from cellrl import CellRL, CellRLTrainData, CellRLRewardFun
 
-# check examples scripts compiles, import and parse arguments
+# check scripts compile, import and parse arguments
 @pytest.mark.parametrize("script", EXAMPLES)
 def test_example_help(script):
     result = subprocess.run(
-        [sys.executable, os.path.join(REPO_DIR, "examples", script), "--help"],
+        [sys.executable, os.path.join(REPO_DIR, "scripts", script), "--help"],
         capture_output=True,
         text=True,
     )

@@ -9,7 +9,7 @@ jobs:
   # full test suite with the pinned versions the reference prompts and rewards were made with
   tests:
     runs-on: ubuntu-latest
-    container: ghcr.io/sarahasbury/cellrl-deps:latest
+    container: ghcr.io/camlab-bioml/cellrl-deps:latest
     steps:
       - uses: actions/checkout@v4
 
@@ -38,3 +38,19 @@ jobs:
 
       - name: Run tests
         run: python -m pytest tests -p no:cacheprovider
+
+  # one GRPO step of scripts/cellrl_grpo.py on CPU with a tiny model
+  grpo-cpu:
+    runs-on: ubuntu-latest
+    container: ghcr.io/camlab-bioml/cellrl-deps:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # CPU torch first so pip doesn't pull the CUDA build
+      - name: Install cellrl with CPU torch
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install ".[train]" -c constraints.txt
+
+      - name: Run GRPO CPU test
+        run: python -m pytest tests/test_grpo_cpu.py -p no:cacheprovider

@@ -39,6 +39,9 @@ def parse_args():
     parser.add_argument("--max_model_length", type=int, default=4584)
     parser.add_argument("--temperature", type=float, default=1.4, help="Sampling temperature for generation during GRPO")
     parser.add_argument("--resume_from_checkpoint", type=str, default=None, help="Path to a checkpoint directory to resume training from.")
+    parser.add_argument("--max_steps", type=int, default=-1, help="Stop after this many steps (-1: train for num_train_epochs)")
+    parser.add_argument("--optim", type=str, default="adamw_8bit", help="Optimizer (e.g. adamw_torch for CPU tests)")
+    parser.add_argument("--use_cpu", action="store_true", help="Train on CPU (for tests)")
 
     # --- LoRA ---
     parser.add_argument("--lora_r", type=int, default=16)
@@ -173,9 +176,11 @@ def main():
         learning_rate=params.learning_rate,
         max_grad_norm=1.0,
         num_train_epochs=params.num_train_epochs,
+        max_steps=params.max_steps,
         max_completion_length=params.max_completion_length,
-        optim="adamw_8bit",
+        optim=params.optim,
         bf16=True,
+        use_cpu=params.use_cpu,
         logging_steps=1,
         remove_unused_columns=False,
         use_vllm=use_vllm,

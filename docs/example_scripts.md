@@ -2,52 +2,52 @@
 
 # Using the example scripts
 
-The scripts in `examples/` wrap the package with the settings used in the paper. They are not installed with the package, so run them from the cloned repository.
+The scripts in `scripts/` wrap the package with the settings used in the paper. They are not installed with the package, so run them from the cloned repository.
 
 ## Test data from CellxGene
 
-To try CellRL without your own data, fetch Tabula Sapiens blood from CellxGene. `examples/preprocess_cellxgene_data.py` runs QC and writes an AnnData in the [input format](../README.md#input-data) with an scVI embedding:
+To try CellRL without your own data, fetch Tabula Sapiens blood from CellxGene. `scripts/preprocess_cellxgene_data.py` runs QC and writes an AnnData in the [input format](../README.md#input-data) with an scVI embedding:
 
 ```bash
 pip install ".[cellxgene]"
 
-python examples/preprocess_cellxgene_data.py \
+python scripts/preprocess_cellxgene_data.py \
     --dataset_ids 983d5ec9-40e8-4512-9e65-a572a9c486cb \
     --output_dir data/tabula_sapiens_blood/preprocess
 ```
 
 ## 1. Build a prompt dataset
 
-`examples/create_training_prompts.py` runs the prompt-building steps over a grid of resolutions, seeds and random walks:
+`scripts/create_training_prompts.py` runs the prompt-building steps over a grid of resolutions, seeds and random walks:
 
 ```bash
-python examples/create_training_prompts.py \
+python scripts/create_training_prompts.py \
     --adata my_data.h5ad \
     --use_rep X_pca \
     --tissue blood \
     --output_dir data/my_data
 ```
 
-`create_training_prompts.py` clusters the cells at 8 Leiden resolutions × 3 seeds and adds 50 random-walk groups. For each group it writes a prompt with the top 10, 25, 50 and 100 differentially expressed genes. Run `python examples/create_training_prompts.py --help` to change these settings.
+`create_training_prompts.py` clusters the cells at 8 Leiden resolutions × 3 seeds and adds 50 random-walk groups. For each group it writes a prompt with the top 10, 25, 50 and 100 differentially expressed genes. Run `python scripts/create_training_prompts.py --help` to change these settings.
 
 ## 2. Train with the CellRL reward
 
-`examples/cellrl_grpo.py` runs the full training setup from the paper (chat template, LoRA, 4-bit quantization, vLLM):
+`scripts/cellrl_grpo.py` runs the full training setup from the paper (chat template, LoRA, 4-bit quantization, vLLM):
 
 ```bash
 pip install ".[train]"   # plus vllm and flash-attn for your CUDA version
 
-python examples/cellrl_grpo.py \
+python scripts/cellrl_grpo.py \
     --prompt_dir data/my_data/prompts \
-    --marker_fn examples/resources/cellrl_harmonized_markers_v1.csv \
+    --marker_fn resources/cellrl_harmonized_markers_v1.csv \
     --cl_fn cl.owl \
-    --reward_config examples/configs/reward_config.json \
+    --reward_config scripts/configs/reward_config.json \
     --output runs/my_data
 ```
 
 The rewards and the model are set by two config files.
 
-**Reward config.** `examples/configs/reward_config.json` lists the rewards and their weights. Each key is a reward, `weight` multiplies its score, and the total reward is the weighted sum. The other keys are passed to the reward (see the [reward table](../README.md#2-train-with-the-cellrl-reward)).
+**Reward config.** `scripts/configs/reward_config.json` lists the rewards and their weights. Each key is a reward, `weight` multiplies its score, and the total reward is the weighted sum. The other keys are passed to the reward (see the [reward table](../README.md#2-train-with-the-cellrl-reward)).
 
 ```json
 {
@@ -57,7 +57,7 @@ The rewards and the model are set by two config files.
 }
 ```
 
-**Model config.** `examples/configs/model_config.json` sets the model for `examples/cellrl_grpo.py`:
+**Model config.** `scripts/configs/model_config.json` sets the model for `scripts/cellrl_grpo.py`:
 
 
 | Key                   | Description                                                                                                                                               |
@@ -81,7 +81,7 @@ vllm serve Qwen/Qwen3-4B-Instruct-2507 \
 Query the model on new prompts:
 
 ```bash
-python examples/create_training_prompts.py \
+python scripts/create_training_prompts.py \
     --adata my_data.h5ad \
     --use_rep X_pca \
     --tissue blood \

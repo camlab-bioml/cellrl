@@ -7,14 +7,14 @@ plus QC plots and a preprocessing log.
 
 Example (Tabula Sapiens blood)
 -------
-python examples/preprocess_cellxgene_data.py \\
+python scripts/preprocess_cellxgene_data.py \\
     --dataset_ids 983d5ec9-40e8-4512-9e65-a572a9c486cb \\
     --output_dir data/tabula_sapiens_blood/preprocess
 """
 
 import argparse
-import cellxgene_census
 from cellrl.dm.preprocess_cellxgene import preprocess_cellxgene
+from utils.fetch_cellxgene_adata import fetch_cellxgene_adata
 
 
 # ---------------------------------------------------------------------------
@@ -68,51 +68,6 @@ def parse_params():
 
 
 # ---------------------------------------------------------------------------
-# Data fetching
-# ---------------------------------------------------------------------------
-
-def fetch_adata(census_version: str, collection_ids: list = None, dataset_ids: list = None):
-    """Stream AnnData from CellXGene census.
-
-    Pass either collection_ids (resolved to dataset_ids via census metadata)
-    or dataset_ids (queried directly).
-    """
-    print(f"[fetch] Opening census {census_version} ...")
-    with cellxgene_census.open_soma(census_version=census_version) as census:
-        human = census["census_data"]["homo_sapiens"]
-
-        if collection_ids is not None:
-            # get cellxgene metadata
-            datasets_df = census["census_info"]["datasets"].read(
-                column_names=["collection_id", "collection_name", "dataset_id", "dataset_title"]
-            ).concat().to_pandas()
-
-            # filter to just the requested collections
-            filtered_df = datasets_df[datasets_df["collection_id"].isin(collection_ids)]
-            if filtered_df.empty:
-                raise ValueError(f"No datasets found for collection_id(s) {collection_ids}")
-            print(f"[fetch] Matched collections:\n{filtered_df[['collection_name', 'dataset_title']].to_string()}\n")
-
-            # resolve to dataset_ids
-            dataset_ids = filtered_df["dataset_id"].unique().tolist()
-            print(f"[fetch] Found {len(dataset_ids)} dataset(s) across {len(collection_ids)} collection(s)")
-
-        value_query = f"dataset_id in {dataset_ids}"
-
-        adata = cellxgene_census.get_anndata(
-            census,
-            organism="homo_sapiens",
-            measurement_name="RNA",
-            obs_value_filter=value_query,
-            obs_embeddings=["scvi"],
-            X_name="raw",           # ln(read / lib_size × 10 000 + 1)
-            X_layers=["normalized"],
-        )
-    print(f"[fetch] {adata.n_obs:,} cells × {adata.n_vars:,} genes")
-    return adata
-
-
-# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
@@ -128,16 +83,11 @@ def main():
     print()
 
     # 1. Fetch ----------------------------------------------------------------
-    adata = fetch_adata(
+    adata = fetch_cellxgene_adata(
         params.census_version,
         collection_ids=params.collection_ids,
         dataset_ids=params.dataset_ids,
     )
-
-    # Use gene symbols as var_names (required for readable DEG output)
-    adata.var_names = adata.var["feature_name"]
-    adata.var_names_make_unique()
-    adata.var.index.name = None
 
     # 2. Preprocess + save ----------------------------------------------------
     print("[preprocess] Running QC and doublet detection ...")

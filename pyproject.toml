@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cellrl"
-version = "0.1.0"
+version = "0.2.0"
 description = "Prompt generation and marker-based rewards for GRPO training of LLMs on scRNA-seq cell type annotation"
 requires-python = ">=3.10"
 license = "MIT"
@@ -20,6 +20,9 @@ dependencies = [
     "pronto",
     "scanpy>=1.10",
 ]
+
+[project.urls]
+Homepage = "https://github.com/camlab-bioml/cellrl"
 
 [project.optional-dependencies]
 cellxgene = ["cellxgene-census"]

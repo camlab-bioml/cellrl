@@ -19,7 +19,7 @@ preprocess_cellxgene_data.py produces an AnnData that meets these requirements.
 
 Example (Tabula Sapiens blood)
 -------
-python examples/create_training_prompts.py \\
+python scripts/create_training_prompts.py \\
     --adata data/tabula_sapiens_blood/preprocess/preprocessed.h5ad \\
     --tissue blood \\
     --output_dir data/tabula_sapiens_blood

@@ -31,7 +31,7 @@ def test_prompts_match_reference(tmp_path):
     # create new prompts in a temporary directory
     result = subprocess.run(
         [
-            sys.executable, os.path.join(REPO_DIR, "examples", "create_training_prompts.py"),
+            sys.executable, os.path.join(REPO_DIR, "scripts", "create_training_prompts.py"),
             "--adata", os.path.join(DATA_DIR, "tiny500.h5ad"),
             "--tissue", "blood",
             "--resolutions", "1.0",
